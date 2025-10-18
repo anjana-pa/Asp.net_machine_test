@@ -1,0 +1,38 @@
+@model StudentRegistrationApp.Models.Student
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "Student Details";
+}
+
+<h2>Student Details</h2>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h4>@Model.FirstName @Model.LastName</h4>
+        <p><strong>StudentId:</strong> @Model.StudentId</p>
+        <p><strong>Age:</strong> @Model.Age</p>
+        <p><strong>DOB:</strong> @Model.DOB.ToShortDateString()</p>
+        <p><strong>Gender:</strong> @Model.Gender</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Phone:</strong> @Model.Phone</p>
+    </div>
+</div>
+
+<h4>Qualifications</h4>
+@if (Model.Qualifications?.Any() == true)
+{
+    <ul class="list-group mb-3">
+        @foreach(var q in Model.Qualifications)
+        {
+            <li class="list-group-item">
+                <strong>@q.Course</strong> - @q.University (@q.Year) - @q.Percentage%
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p><em>No qualifications available.</em></p>
+}
+
+<a asp-action="Index" class="btn btn-primary">Back to List</a>

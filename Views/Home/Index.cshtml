@@ -1,0 +1,28 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Dashboard";
+    var username = ViewData["Username"] ?? User.Identity.Name;
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4">Welcome, @username!</h1>
+    <p class="lead">You are successfully logged in to the Student Registration App.</p>
+
+    <div class="mt-4 row justify-content-center">
+        <div class="col-md-3 mb-2">
+            <a asp-controller="Students" asp-action="Index" class="btn btn-primary btn-lg w-100">
+                View Students
+            </a>
+        </div>
+        <div class="col-md-3 mb-2">
+            <a asp-controller="Students" asp-action="Create" class="btn btn-success btn-lg w-100">
+                Add Student
+            </a>
+        </div>
+        <div class="col-md-3 mb-2">
+            <a asp-controller="Account" asp-action="Logout" class="btn btn-danger btn-lg w-100">
+                Logout
+            </a>
+        </div>
+    </div>
+</div>

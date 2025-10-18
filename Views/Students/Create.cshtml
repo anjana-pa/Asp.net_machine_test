@@ -1,0 +1,133 @@
+@model StudentRegistrationApp.Models.Student
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "Register Student";
+}
+
+<h2>Register Student</h2>
+
+<form id="studentForm" asp-action="Create" method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <label>First Name *</label>
+            <input asp-for="FirstName" class="form-control" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label>Last Name</label>
+            <input asp-for="LastName" class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-md-3">
+            <label>Age *</label>
+            <input asp-for="Age" class="form-control" />
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label>DOB *</label>
+            <input asp-for="DOB" type="date" class="form-control" />
+            <span asp-validation-for="DOB" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label>Gender *</label>
+            <select asp-for="Gender" class="form-control">
+                <option value="">Select</option>
+                <option>Male</option><option>Female</option><option>Other</option>
+            </select>
+            <span asp-validation-for="Gender" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label>Email *</label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-md-4">
+            <label>Phone *</label>
+            <input asp-for="Phone" class="form-control" />
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+    </div>
+
+    <hr />
+    <h4>Qualification Details</h4>
+    <div id="qualificationsContainer">
+        <!-- JS will add rows here -->
+    </div>
+    <button type="button" id="addQualBtn" class="btn btn-secondary mt-2">Add Qualification</button>
+
+    <div class="mt-3">
+        <button class="btn btn-primary">Register</button>
+        <a asp-action="Index" class="btn btn-link">Back to list</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        // add initial qualification row
+        $(function(){
+            addQualRow();
+            $("#addQualBtn").click(addQualRow);
+
+            // jQuery validation rules
+            $("#studentForm").validate({
+                rules: {
+                    FirstName: "required",
+                    Age: { required: true, digits: true, min: 1 },
+                    DOB: "required",
+                    Gender: "required",
+                    Email: { required: true, email: true },
+                    Phone: { required: true }
+                }
+            });
+        });
+
+        function addQualRow() {
+            var index = $(".qual-row").length;
+            var html = 
+            <div class="qual-row border p-2 mt-2">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>Course</label>
+                        <input name="qualifications[${index}].Course" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label>University</label>
+                        <input name="qualifications[${index}].University" class="form-control" />
+                    </div>
+                    <div class="col-md-2">
+                        <label>Year</label>
+                        <input name="qualifications[${index}].Year" class="form-control" />
+                    </div>
+                    <div class="col-md-2">
+                        <label>Percentage</label>
+                        <input name="qualifications[${index}].Percentage" class="form-control" />
+                    </div>
+                    <div class="col-md-1 d-flex align-items-end">
+                        <button type="button" class="btn btn-danger btn-sm remove-qual">X</button>
+                    </div>
+                </div>
+            </div>;
+            $("#qualificationsContainer").append(html);
+            $(".remove-qual").off("click").on("click", function(){ $(this).closest(".qual-row").remove(); reindexQuals(); });
+        }
+
+        function reindexQuals(){
+            $(".qual-row").each(function(i){
+                $(this).find("input").each(function(){
+                    var name = $(this).attr("name");
+                    var newName = name.replace(/qualifications\[\d+\]/, qualifications[${i}]);
+                    $(this).attr("name", newName);
+                });
+            });
+        }
+    </script>
+}
